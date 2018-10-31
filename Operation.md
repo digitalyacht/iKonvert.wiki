@@ -4,7 +4,7 @@ The following description of operation, is only applicable when the gateway is i
 
 When the gateway powers up for the first time, or after a factory reset, it will send out a Boot Loader text string….
 
-`$PDGY,TEXT,Digital\_Yacht\_iKonvert\_v1.00\_#AB-181018-12345\_Address:XXX<CR><LF>`
+**`$PDGY,TEXT,Digital\_Yacht\_iKonvert\_v1.00\_#AB-181018-12345\_Address:XXX<CR><LF>`**
 
 Which identifies the model, firmware version, serial number and last CAN address.
 
