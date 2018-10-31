@@ -8,9 +8,9 @@ All sentences sent over USB **do not have** an NMEA0183 checksum, as the USB int
 
 ## 1 - RX PGN Sentence
 
-For each RX PGN received from the NMEA2000 network, the gateway will generate a mixed ASCII and base64 (PGN payload) sentence in the following format…
+For each RX PGN received from the NMEA2000 network, the gateway will generate a mixed ASCII and base64 (PGN payload) sentence in the following format.
 
-## **`!PDGY,<pgn#>,p,src,dst,timer,<pgn_data><CR><LF>`**
+### **`!PDGY,<pgn#>,p,src,dst,timer,<pgn_data><CR><LF>`**
 
 * <pgn#> = NMEA2000 PGN number between 0 and 999999
 * p = Priority 0-7 with 0 being highest and 7 lowest
@@ -21,9 +21,9 @@ For each RX PGN received from the NMEA2000 network, the gateway will generate a 
 
 ## 2 - TX PGN Sentence
 
-For each TX PGN the application wishes to send on the NMEA2000 network, the app will send a mixed ASCII and HEX (PGN payload) sentence in the following format…
+For each TX PGN the application wishes to send on the NMEA2000 network, the app will send a mixed ASCII and HEX (PGN payload) sentence in the following format.
 
-## **`!PDGY,<pgn#>,dst,<pgn_data><CR><LF>`**
+### **`!PDGY,<pgn#>,dst,<pgn_data><CR><LF>`**
 
 * <pgn#>  = NMEA2000 PGN number between 0 and 999999
 * dst  = Destination Address of the device sending the PGN between 0-255
@@ -31,9 +31,9 @@ For each TX PGN the application wishes to send on the NMEA2000 network, the app 
 
 ## 3 - Network Status Sentence
 
-To provide the application with useful data about the NMEA2000 network, the gateway generates the following ASCII sentence (at 1Hz).…
+To provide the application with useful data about the NMEA2000 network, the gateway generates the following ASCII sentence (at 1Hz).
 
-## **`$PDGY,000000,<load>,<error>,<device>,<time>,<addr>,<reject><CR><LF>`**
+### **`$PDGY,000000,<load>,<error>,<device>,<time>,<addr>,<reject><CR><LF>`**
 
 <load> = Bus Load between 0-99%
 <errors>  = Frame Errors (not currently supported)
@@ -50,13 +50,13 @@ You will need the Gateway&#39;s CAN Address so that your application can know wh
 
 &quot;Rejected TX PGN Requests&quot; counter increments by 1 each time the application tries to transmit a PGN at a rate faster than the default/recommended update rate as defined by the NMEA2000 Appendix B. For instance, if the application tries to send compass heading at 12Hz the count will increase by two every second as the default/recommended update rate is 10Hz.
 
-The Network Status Sentence is output at 1Hz and the gateway always outputs this Status message even when not on the bus. In this &quot;Off Bus&quot; situation the gateway outputs the sentence below, as an &quot;I&#39;m Alive&quot; type message so the application knows the gateway is powered up but not initialised…
+The Network Status Sentence is output at 1Hz and the gateway always outputs this Status message even when not on the bus. In this &quot;Off Bus&quot; situation the gateway outputs the sentence below, as an &quot;I&#39;m Alive&quot; type message so the application knows the gateway is powered up but not initialised.
 
 **`$PDGY,000000,,,,,,,<CR><LF>`**
 
 ## 4 - Factory Reset Sentence
 
-To reset the gateway to factory defaults, the app will send an ASCII sentence in the following format…
+To reset the gateway to factory defaults, the app will send an ASCII sentence in the following format.
 
 ## **`$PDGY,N2NET_RESET<CR><LF>`**
 
@@ -64,19 +64,19 @@ A factory reset clears all settings, configurations and the TX/RX Lists.
 
 ## 5 - Set RX PGN List Sentence
 
-To set the RX PGN List that the gateway will store and use, the app will send an ASCII sentence in the following format…
+To set the RX PGN List that the gateway will store and use, the app will send an ASCII sentence in the following format.
 
 **`$PDGY,RX_LIST,xxxxxx,xxxxxx,xxxxxx,xxxxxx…….xxxxxx<CR><LF>`**
 
 ## 6 - Set TX PGN List Sentence
 
-To set the TX PGN List that the gateway will store and use, the app will send an ASCII sentence in the following format…
+To set the TX PGN List that the gateway will store and use, the app will send an ASCII sentence in the following format.
 
 **`$PDGY,TX_LIST,xxxxxx,xxxxxx,xxxxxx,xxxxxx…….xxxxxx<CR><LF>`**
 
 ## 7 - Initialisation Sentence
 
-To Initialise the gateway (must be done before gateway goes on bus), the app will send an ASCII sentence in the following format…
+To Initialise the gateway (must be done before gateway goes on bus), the app will send an ASCII sentence in the following format.
 
 **`$PDGY,N2NET_INIT,<mode><CR><LF>`**
 
@@ -88,13 +88,13 @@ The \&lt;mode\&gt; field is used to tell the gateway to go in to a particular op
 
 ## 8 - Offline Sentence
 
-To make the gateway go &quot;Off Bus&quot; so that the application can change its settings, the app will send an ASCII sentence in the following format…
+To make the gateway go &quot;Off Bus&quot; so that the application can change its settings, the app will send an ASCII sentence in the following format.
 
 **`$PDGY,N2NET_OFFLINE<CR><LF>`**
 
 ## 9 - Gateway Setup Sentence
 
-To setup the gateway with any required configuration settings, the app will send an ASCII sentence in the following format…
+To setup the gateway with any required configuration settings, the app will send an ASCII sentence in the following format.
 
 **`$PDGY,N2NET_SETUP,instance,address,baud,checksum, tbd,tbd<CR><LF>`**
 
@@ -107,7 +107,7 @@ To setup the gateway with any required configuration settings, the app will send
 
 ## 10 - ACK Sentence
 
-To tell the application that the last received sentence was successfully actioned, the N2Net gateway will send an ASCII sentence in the following format…
+To tell the application that the last received sentence was successfully actioned, the N2Net gateway will send an ASCII sentence in the following format.
 
 **`$PDGY,ACK,message<CR><LF>`**
 
@@ -131,7 +131,7 @@ The last message is the one generated when the app sends a TX PGN command to the
 
 ## 11 - NAK Sentence
 
-To tell the application that the last received sentence was not actioned, the N2Net gateway will send an ASCII sentence in the following format…
+To tell the application that the last received sentence was not actioned, the N2Net gateway will send an ASCII sentence in the following format.
 
 **`$PDGY,NAK,error,error_text<CR><LF>`**
 
