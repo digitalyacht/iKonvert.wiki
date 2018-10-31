@@ -6,15 +6,15 @@ To reduce serial data bandwidth, all received binary PGN data is encoded in base
 
 All sentences sent over USB **do not have** an NMEA0183 checksum, as the USB interface has its own CRC data integrity checks. In the future a Checksum ON/OFF setting will be implemented to allow ISO versions of the gateway to output a checksum.
 
-#### 1        RX PGN Sentence
+## 1        RX PGN Sentence
 
 For each RX PGN received from the NMEA2000 network, the gateway will generate a mixed ASCII and base64 (PGN payload) sentence in the following format…
 
-**`!PDGY,\&lt;pgn#\&gt;,p,src,dst,timer,\&lt;pgn\_data\&gt;<CR><LF>`**
+**`!PDGY,<pgn#>,p,src,dst,timer,<pgn_data><CR><LF>`**
 
 Key
 
-\&lt;pgn#\&gt;  = NMEA2000 PGN number between 0 and 999999
+<pgn#>  = NMEA2000 PGN number between 0 and 999999
 
 p  = Priority 0-7 with 0 being highest and 7 lowest
 
@@ -24,31 +24,30 @@ dst  = Destination Address of the device receiving the PGN between 0-255 (255 = 
 
 timer  = internal timer of the gateway in milliseconds 0-999999
 
-\&lt;pgn\_data\&gt; = The binary payload of the PGN encoded in Base64
+<pgn_data> = The binary payload of the PGN encoded in Base64
 
-#### 4.2        TX PGN Sentence
+## 2        TX PGN Sentence
 
 For each TX PGN the application wishes to send on the NMEA2000 network, the app will send a mixed ASCII and HEX (PGN payload) sentence in the following format…
 
-**!PDGY,\&lt;pgn#\&gt;,dst,\&lt;pgn\_data\&gt;**  **CR**** LF**
+**`!PDGY,<pgn#>,dst,<pgn_data><CR><LF>`**
 
 Key
 
-\&lt;pgn#\&gt;  = NMEA2000 PGN number between 0 and 999999
+<pgn#>  = NMEA2000 PGN number between 0 and 999999
 
 dst  = Destination Address of the device sending the PGN between 0-255
 
-\&lt;pgn\_data\&gt; = The binary payload of the PGN encoded in HEX (ASCII)
+<pgn_data> = The binary payload of the PGN encoded in HEX (ASCII)
 
-#### 4.3        Network Status Sentence
+## 3        Network Status Sentence
 
 To provide the application with useful data about the NMEA2000 network, the gateway generates the following ASCII sentence (at 1Hz).…
 
-**$PDGY,000000,29,12,7,12345678,12,31**  **CR**** LF**
+**`$PDGY,000000,29,12,7,12345678,12,31<CR><LF>`**
 
-      ^    ^   ^       ^            ^     ^
-
-      1   2   3       4            5     6
+                ^  ^  ^    ^     ^   ^
+                1  2  3    4     5   6
 
 Key
 
@@ -74,9 +73,9 @@ You will need the Gateway&#39;s CAN Address so that your application can know wh
 
 The Network Status Sentence is output at 1Hz and the gateway always outputs this Status message even when not on the bus. In this &quot;Off Bus&quot; situation the gateway outputs the sentence below, as an &quot;I&#39;m Alive&quot; type message so the application knows the gateway is powered up but not initialised…
 
-**$PDGY,000000,,,,,,,**  **CR**** LF**
+**`$PDGY,000000,,,,,,,<CR><LF>`**
 
-#### 4.4        Factory Reset Sentence
+## 4        Factory Reset Sentence
 
 To reset the gateway to factory defaults, the app will send an ASCII sentence in the following format…
 
