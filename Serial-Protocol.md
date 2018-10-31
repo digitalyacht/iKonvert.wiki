@@ -33,16 +33,14 @@ For each TX PGN the application wishes to send on the NMEA2000 network, the app 
 
 To provide the application with useful data about the NMEA2000 network, the gateway generates the following ASCII sentence (at 1Hz).…
 
-## **`$PDGY,000000,29,12,7,12345678,12,31<CR><LF>`**
-##                 ^  ^  ^    ^     ^   ^
-##                 1  2  3    4     5   6
+## **`$PDGY,000000,<load>,<error>,<device>,<time>,<addr>,<reject><CR><LF>`**
 
-* Field 1  = Bus Load between 0-99%
-* Field 2  = Frame Errors (not currently supported)
-* Field 3  = Number of Devices Live on network
-* Field 4  = Network Uptime in seconds
-* Field 5  = Gateway&#39;s CAN address
-* Field 6  = Number of Rejected TX PGN Requests
+* <load>  = Bus Load between 0-99%
+* <errors>  = Frame Errors (not currently supported)
+* <device>  = Number of Devices Live on network
+* <time>  = Network Uptime in seconds
+* <addr>  = Gateway&#39;s CAN address
+* <reject>  = Number of Rejected TX PGN Requests
 
 **NOTE** - A PGN number 000000 is used to identify this special network status data, which under normal circumstances would never be seen on an NMEA2000 network
 
@@ -56,31 +54,31 @@ The Network Status Sentence is output at 1Hz and the gateway always outputs this
 
 **`$PDGY,000000,,,,,,,<CR><LF>`**
 
-## 4        Factory Reset Sentence
+## 4 - Factory Reset Sentence
 
 To reset the gateway to factory defaults, the app will send an ASCII sentence in the following format…
 
-**$PDGY,N2NET\_RESET**  **CR**** LF**
+## **`$PDGY,N2NET_RESET<CR><LF>`**
 
 A factory reset clears all settings, configurations and the TX/RX Lists.
 
-#### 4.5        Set RX PGN List Sentence
+## 5 - Set RX PGN List Sentence
 
 To set the RX PGN List that the gateway will store and use, the app will send an ASCII sentence in the following format…
 
-**$PDGY,RX\_LIST,xxxxxx,xxxxxx,xxxxxx,xxxxxx…….xxxxxx**  **CR**** LF**
+**`$PDGY,RX_LIST,xxxxxx,xxxxxx,xxxxxx,xxxxxx…….xxxxxx<CR><LF>`**
 
-#### 4.6        Set TX PGN List Sentence
+## 6 - Set TX PGN List Sentence
 
 To set the TX PGN List that the gateway will store and use, the app will send an ASCII sentence in the following format…
 
-**$PDGY,TX\_LIST,xxxxxx,xxxxxx,xxxxxx,xxxxxx…….xxxxxx**  **CR**** LF**
+**`$PDGY,TX_LIST,xxxxxx,xxxxxx,xxxxxx,xxxxxx…….xxxxxx<CR><LF>`**
 
-#### 4.7        Initialisation Sentence
+## 7 - Initialisation Sentence
 
 To Initialise the gateway (must be done before gateway goes on bus), the app will send an ASCII sentence in the following format…
 
-**$PDGY,N2NET\_INIT,\&lt;mode\&gt;**  **CR**** LF**
+**`$PDGY,N2NET_INIT,<mode><CR><LF>`**
 
 Initialises the gateway and enables it to go on to the NMEA2000 network. Any setup/configuration of the Gateway, including TX and RX PGN lists must be done before the initialisation sentence is sent.
 
@@ -88,72 +86,67 @@ If the gateway&#39;s TX/RX PGN list is blank (default) just the mandatory TX and
 
 The \&lt;mode\&gt; field is used to tell the gateway to go in to a particular operating mode. Currently only two modes are defined &quot;NORMAL&quot; and &quot;ALL&quot;.
 
-#### 4.8        Offline Sentence
+## 8 - Offline Sentence
 
 To make the gateway go &quot;Off Bus&quot; so that the application can change its settings, the app will send an ASCII sentence in the following format…
 
-**$PDGY,N2NET\_OFFLINE**  **CR**** LF**
+**`$PDGY,N2NET_OFFLINE<CR><LF>`**
 
-#### 4.9        Gateway Setup Sentence
+## 9 - Gateway Setup Sentence
 
 To setup the gateway with any required configuration settings, the app will send an ASCII sentence in the following format…
 
-**$PDGY,N2NET\_SETUP,instance,address,baud,checksum, tbd,tbd**  **CR**** LF**
+**`$PDGY,N2NET_SETUP,instance,address,baud,checksum, tbd,tbd<CR><LF>`**
 
-Key
-
-Instance = Integer 0-9
-
-Address = Integer 001-255
-
-Baud  = Integer 4800-230400
-
-Checksum = A = enabled V = disabled and default = disabled
+* Instance = Integer 0-9
+* Address = Integer 001-255
+* Baud  = Integer 4800-230400
+* Checksum = A = enabled V = disabled and default = disabled
 
 
 
-#### 4.10        ACK Sentence
+## 10 - ACK Sentence
 
 To tell the application that the last received sentence was successfully actioned, the N2Net gateway will send an ASCII sentence in the following format…
 
-**$PDGY,ACK,message**  **CR**** LF**
+**`$PDGY,ACK,message<CR><LF>`**
 
 Where &quot;message&quot; is the command that was successfully actioned. Below is a list of currently generated ACK messages;
 
-$PDGY,ACK,N2NET\_RESET
+$PDGY,ACK,N2NET_RESET
 
-$PDGY,ACK,RX\_LIST
+$PDGY,ACK,RX_LIST
 
-$PDGY,ACK,TX\_LIST
+$PDGY,ACK,TX_LIST
 
-$PDGY,ACK,N2NET\_INIT,ALL
+$PDGY,ACK,N2NET_INIT,ALL
 
-$PDGY,ACK,N2NET\_INIT,NORMAL
+$PDGY,ACK,N2NET_INIT,NORMAL
 
-$PDGY,ACK,PROD\_CONFIG\_SAVED
+$PDGY,ACK,PROD_CONFIG_SAVED
 
-$PDGY,ACK,\&lt;pgn#\&gt;,\&lt;type\&gt;,\&lt;length\&gt;,\&lt;rate\&gt;
+$PDGY,ACK,<pgn#>,<type>,<length>,<rate><CR><LF>`**
 
 The last message is the one generated when the app sends a TX PGN command to the gateway. The ACK message repeats the PGN Number of the PGN sent, the type of transmission SF = Single Frame and FP = Fast Packet, length of PGN data payload in bytes and the Update Rate of the PGN in milliseconds i.e. time since App last sent this PGN.
 
-#### 4.11        NAK Sentence
+## 11 - NAK Sentence
 
 To tell the application that the last received sentence was not actioned, the N2Net gateway will send an ASCII sentence in the following format…
 
-**$PDGY,NAK,error#,error\_text**  **CR**** LF**
+**`$PDGY,NAK,error,error_text<CR><LF>`**
 
 The NAK sentence includes a numeric Error Code and the associated Error Text that the application will display i.e. &quot;Error 2 PGN not in TX List&quot;. The currently generated NAK messages are;
 
-$PDGY,NAK,1,ALREADY\_INITIALISED
+$PDGY,NAK,1,ALREADY_INITIALISED
 
-$PDGY,NAK,2,PGN\_NOT\_IN\_TX\_LIST
+$PDGY,NAK,2,PGN_NOT_IN_TX_LIST
 
-$PDGY,NAK,3,NOT\_INITIALISED\_YET
+$PDGY,NAK,3,NOT_INITIALISED_YET
 
-$PDGY,NAK,4,SERIAL\_NUMBER\_NOT\_PROGRAMMED
+$PDGY,NAK,4,SERIAL_NUMBER_NOT_PROGRAMMED
 
-$PDGY,NAK,5,SERIAL\_NUMBER\_IS\_INCORRECT
+$PDGY,NAK,5,SERIAL_NUMBER_IS_INCORRECT
 
 The last two NAK messages are only generated in response to special commands used during production and should never be seen in normal operation.
 
-If the application tries to send a PGN at an update rate faster than the rate recommended in the NMEA2000 specification, the gateway will not NAK the command, but it will reject that PGN transmission and increment its PGN rejection count by one. It is recommended that during app development, developers check the Network Status Message (see section 4.3) and ensure that their app is not creating any rejected PGNs.
+If the application tries to send a PGN at an update rate faster than the rate recommended in the NMEA2000 specification, the gateway will not NAK the command, but it will reject that PGN transmission and increment its PGN rejection count by one. It is recommended that during app development, developers check the Network Status Message (see section 3) and ensure that their app is not creating any rejected PGNs.
