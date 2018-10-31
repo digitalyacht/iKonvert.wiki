@@ -6,23 +6,22 @@ To reduce serial data bandwidth, all received binary PGN data is encoded in base
 
 All sentences sent over USB **do not have** an NMEA0183 checksum, as the USB interface has its own CRC data integrity checks. In the future a Checksum ON/OFF setting will be implemented to allow ISO versions of the gateway to output a checksum.
 
-## 1        RX PGN Sentence
+## 1 - RX PGN Sentence
 
 For each RX PGN received from the NMEA2000 network, the gateway will generate a mixed ASCII and base64 (PGN payload) sentence in the following format…
 
-**`!PDGY,<pgn#>,p,src,dst,timer,<pgn_data><CR><LF>`**
+## **`!PDGY,<pgn#>,p,src,dst,timer,<pgn_data><CR><LF>`**
 
 Key
+<pgn#>     = NMEA2000 PGN number between 0 and 999999
 
-<pgn#>  = NMEA2000 PGN number between 0 and 999999
+p          = Priority 0-7 with 0 being highest and 7 lowest
 
-p  = Priority 0-7 with 0 being highest and 7 lowest
+src        = Source Address of the device sending the PGN between 0-251
 
-src  = Source Address of the device sending the PGN between 0-251
+dst        = Destination Address of the device receiving the PGN between 0-255 (255 = global)
 
-dst  = Destination Address of the device receiving the PGN between 0-255 (255 = global)
-
-timer  = internal timer of the gateway in milliseconds 0-999999
+timer      = internal timer of the gateway in milliseconds 0-999999
 
 <pgn_data> = The binary payload of the PGN encoded in Base64
 
