@@ -4,7 +4,7 @@ The following description of operation, is only applicable when the gateway is i
 
 When the gateway powers up for the first time, or after a factory reset, it will send out a Boot Loader text string….
 
-**$PDGY,TEXT,Digital\_Yacht\_iKonvert\_v1.00\_#AB-181018-12345\_Address:XXX**  **CR**** LF**
+`$PDGY,TEXT,Digital\_Yacht\_iKonvert\_v1.00\_#AB-181018-12345\_Address:XXX<CR><LF>`
 
 Which identifies the model, firmware version, serial number and last CAN address.
 
@@ -12,7 +12,7 @@ Then it will wait for the application to configure and initialise it. At this st
 
 To tell the application that it is powered up but &quot;Off Bus&quot;, the gateway outputs an &quot;I&#39;m Alive&quot; message every second, which is the Network Status Message (see 4.3) but with null data values…
 
-**$PDGY,000000,,,,,,,**  **CR**** LF**
+`$PDGY,000000,,,,,,,<CR><LF>`
 
 By default just the mandatory TX and RX PGNs are enabled and the first task for the application is to send the required TX and RX PGN lists to the gateway (see 4.5 and 4.6), which will store them in Non-Volatile memory.
 
