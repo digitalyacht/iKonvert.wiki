@@ -35,12 +35,12 @@ To provide the application with useful data about the NMEA2000 network, the gate
 
 ## **`$PDGY,000000,<load>,<error>,<device>,<time>,<addr>,<reject><CR><LF>`**
 
-* <load>  = Bus Load between 0-99%
-* <errors>  = Frame Errors (not currently supported)
-* <device>  = Number of Devices Live on network
-* <time>  = Network Uptime in seconds
-* <addr>  = Gateway&#39;s CAN address
-* <reject>  = Number of Rejected TX PGN Requests
+<load> = Bus Load between 0-99%
+<errors>  = Frame Errors (not currently supported)
+<device>  = Number of Devices Live on network
+<time>  = Network Uptime in seconds
+<addr>  = Gateway&#39;s CAN address
+<reject>  = Number of Rejected TX PGN Requests
 
 **NOTE** - A PGN number 000000 is used to identify this special network status data, which under normal circumstances would never be seen on an NMEA2000 network
 
