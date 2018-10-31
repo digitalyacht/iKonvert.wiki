@@ -19,7 +19,7 @@ For each RX PGN received from the NMEA2000 network, the gateway will generate a 
 * timer = internal timer of the gateway in milliseconds 0-999999
 * <pgn_data> = The binary payload of the PGN encoded in Base64
 
-## 2        TX PGN Sentence
+## 2 - TX PGN Sentence
 
 For each TX PGN the application wishes to send on the NMEA2000 network, the app will send a mixed ASCII and HEX (PGN payload) sentence in the following format…
 
@@ -29,28 +29,20 @@ For each TX PGN the application wishes to send on the NMEA2000 network, the app 
 * dst  = Destination Address of the device sending the PGN between 0-255
 * <pgn_data> = The binary payload of the PGN encoded in HEX (ASCII)
 
-## 3        Network Status Sentence
+## 3 - Network Status Sentence
 
 To provide the application with useful data about the NMEA2000 network, the gateway generates the following ASCII sentence (at 1Hz).…
 
-**`$PDGY,000000,29,12,7,12345678,12,31<CR><LF>`**
-
+**`$PDGY,000000,29,12,7,12345678,12,31<CR><LF>**
                 ^  ^  ^    ^     ^   ^
-                1  2  3    4     5   6
+                1  2  3    4     5   6`
 
-Key
-
-Field 1  = Bus Load between 0-99%
-
-Field 2  = Frame Errors (not currently supported)
-
-Field 3  = Number of Devices Live on network
-
-Field 4  = Network Uptime in seconds
-
-Field 5  = Gateway&#39;s CAN address
-
-Field 6  = Number of Rejected TX PGN Requests
+* Field 1  = Bus Load between 0-99%
+* Field 2  = Frame Errors (not currently supported)
+* Field 3  = Number of Devices Live on network
+* Field 4  = Network Uptime in seconds
+* Field 5  = Gateway&#39;s CAN address
+* Field 6  = Number of Rejected TX PGN Requests
 
 **NOTE** - A PGN number 000000 is used to identify this special network status data, which under normal circumstances would never be seen on an NMEA2000 network
 
