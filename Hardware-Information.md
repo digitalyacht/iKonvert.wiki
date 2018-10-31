@@ -1,8 +1,12 @@
+# General Information
+
 The iKonvert Gateway is available in two versions; a USB version or ISO (NMEA0183) version. The only difference between the two versions are the cable and the position of two &quot;jumpers&quot; on the PCB.
 
 The enclosure can be mounted using its two slotted 4mm wide fixing holes (see dimensions below). Use suitable screws/bolts (not supplied) to fix the converter to a flat surface or cable tie it to a cable loom or other solid object. Note - the unit may be installed in any orientation. 
 ![iKonvert Dimensions](https://github.com/digitalyacht/iKonvert/blob/master/Images/iKonvert%20Dimensions.png)
 Customisation/re-branding is very easy, just a simple silver product label which we can provide the artwork of in Illustrator or EPS format. If you wish to have your own brand on the product label, we simply ask you to pay for a batch of product labels which you then free-issue to us for inclusion on your units.
+
+# PCB Information
 
 To access the PCB, simply unscrew the two cross-head self-tapping screws on the rear of the enclosure.
 
@@ -25,3 +29,14 @@ A 5-way terminal block is used for connecting the NMEA2000 drop cable. This mean
 The NMEA2000 interface is fully isolated (power and data) and the board takes its power from the NMEA2000 network (LEN=1).
 
 The USB interface is powered from the USB connection and will register as a virtual COM port on the computer it is connected to, even if the gateway is not powered up from the NMEA2000 network.
+
+# LED Information
+
+The gateway has four indicator LEDs that show the status of the gateway.
+
+![iKonvert Label with LEDs](https://github.com/digitalyacht/iKonvert/blob/master/Images/iKonvert%20LED%20Label.png)
+
+When the unit powers up the Power LED will illuminate. If the gateway is initialised and on the NMEA2000 network, then the N2K LED will flash as N2K data is received and the USB LED will flash as application data is received from the USB device. 
+
+The Error LED will flash whenever error conditions occur such as; the application sends wrong commands to the gateway or if frame errors occur on the NMEA2000 networks.
+
