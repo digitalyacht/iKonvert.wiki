@@ -35,12 +35,12 @@ To provide the application with useful data about the NMEA2000 network, the gate
 
 ### **`$PDGY,000000,load,errs,devs,time,addr,rejs<CR><LF>`**
 
-load = Bus Load between 0-99%
-errs  = Frame Errors (not currently supported)
-devs  = Number of Devices Live on network
-time  = Network Uptime in seconds
-addr  = Gateway&#39;s CAN address
-rejs  = Number of Rejected TX PGN Requests
+* load = Bus Load between 0-99%
+* errs  = Frame Errors (not currently supported)
+* devs  = Number of Devices Live on network
+* time  = Network Uptime in seconds
+* addr  = Gateway&#39;s CAN address
+* rejs  = Number of Rejected TX PGN Requests
 
 **NOTE** - A PGN number 000000 is used to identify this special network status data, which under normal circumstances would never be seen on an NMEA2000 network
 
@@ -96,14 +96,12 @@ To make the gateway go &quot;Off Bus&quot; so that the application can change it
 
 To setup the gateway with any required configuration settings, the app will send an ASCII sentence in the following format.
 
-### **`$PDGY,N2NET_SETUP,instance,address,baud,checksum, tbd,tbd<CR><LF>`**
+### **`$PDGY,N2NET_SETUP,inst,addr,baud,chksum,tbd,tbd<CR><LF>`**
 
-* Instance = Integer 0-9
-* Address = Integer 001-255
+* Inst = Instance 0-9
+* Addr = Address Integer 001-255
 * Baud  = Integer 4800-230400
-* Checksum = A = enabled V = disabled and default = disabled
-
-
+* Chksum = A = enabled V = disabled and default = disabled
 
 ## 10 - ACK Sentence
 
