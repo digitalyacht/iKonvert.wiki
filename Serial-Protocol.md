@@ -12,7 +12,6 @@ For each RX PGN received from the NMEA2000 network, the gateway will generate a 
 
 ## **`!PDGY,<pgn#>,p,src,dst,timer,<pgn_data><CR><LF>`**
 
-
 * <pgn#> = NMEA2000 PGN number between 0 and 999999
 * p = Priority 0-7 with 0 being highest and 7 lowest
 * src = Source Address of the device sending the PGN between 0-251
@@ -24,15 +23,11 @@ For each RX PGN received from the NMEA2000 network, the gateway will generate a 
 
 For each TX PGN the application wishes to send on the NMEA2000 network, the app will send a mixed ASCII and HEX (PGN payload) sentence in the following format…
 
-**`!PDGY,<pgn#>,dst,<pgn_data><CR><LF>`**
+## **`!PDGY,<pgn#>,dst,<pgn_data><CR><LF>`**
 
-Key
-
-<pgn#>  = NMEA2000 PGN number between 0 and 999999
-
-dst  = Destination Address of the device sending the PGN between 0-255
-
-<pgn_data> = The binary payload of the PGN encoded in HEX (ASCII)
+* <pgn#>  = NMEA2000 PGN number between 0 and 999999
+* dst  = Destination Address of the device sending the PGN between 0-255
+* <pgn_data> = The binary payload of the PGN encoded in HEX (ASCII)
 
 ## 3        Network Status Sentence
 
