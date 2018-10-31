@@ -32,11 +32,11 @@ For each TX PGN the application wishes to send on the NMEA2000 network, the app 
 ## 3 - Network Status Sentence
 
 To provide the application with useful data about the NMEA2000 network, the gateway generates the following ASCII sentence (at 1Hz).…
-
-**`$PDGY,000000,29,12,7,12345678,12,31<CR><LF>**
+`
+**$PDGY,000000,29,12,7,12345678,12,31<CR><LF>**
                 ^  ^  ^    ^     ^   ^
-                1  2  3    4     5   6`
-
+                1  2  3    4     5   6
+`
 * Field 1  = Bus Load between 0-99%
 * Field 2  = Frame Errors (not currently supported)
 * Field 3  = Number of Devices Live on network
