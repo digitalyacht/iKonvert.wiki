@@ -12,18 +12,13 @@ For each RX PGN received from the NMEA2000 network, the gateway will generate a 
 
 ## **`!PDGY,<pgn#>,p,src,dst,timer,<pgn_data><CR><LF>`**
 
-Key
-<pgn#>     = NMEA2000 PGN number between 0 and 999999
 
-p          = Priority 0-7 with 0 being highest and 7 lowest
-
-src        = Source Address of the device sending the PGN between 0-251
-
-dst        = Destination Address of the device receiving the PGN between 0-255 (255 = global)
-
-timer      = internal timer of the gateway in milliseconds 0-999999
-
-<pgn_data> = The binary payload of the PGN encoded in Base64
+* <pgn#> = NMEA2000 PGN number between 0 and 999999
+* p = Priority 0-7 with 0 being highest and 7 lowest
+* src = Source Address of the device sending the PGN between 0-251
+* dst = Destination Address of the device receiving the PGN between 0-255 (255 = global)
+* timer = internal timer of the gateway in milliseconds 0-999999
+* <pgn_data> = The binary payload of the PGN encoded in Base64
 
 ## 2        TX PGN Sentence
 
