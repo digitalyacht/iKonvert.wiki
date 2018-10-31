@@ -2,4 +2,4 @@ The iKonvert Gateway is available in two versions; a USB version or ISO (NMEA018
 
 ![PCB Dimensions](https://github.com/digitalyacht/iKonvert/blob/master/Images/iKonvert%20PCB%20Dimensions.png)
 
-<img src="https://github.com/digitalyacht/iKonvert/blob/master/Images/iKonvert%20PCB.jpg" width=80%>
+<img src="https://github.com/digitalyacht/iKonvert/blob/master/Images/iKonvert%20PCB.jpg" width=70%>
